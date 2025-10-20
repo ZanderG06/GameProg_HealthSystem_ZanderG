@@ -22,7 +22,62 @@ namespace GameProg_HealthSystem_ZanderG
             UnitTestHealthSystem();
             UnitTestXPSystem();
 
+            level = 1;
+            xp = 0;
+            lives = 3;
+
             ShowHUD();
+            Console.ReadKey(true);
+            Console.Clear();
+
+            TakeDamage(70);
+            ShowHUD();
+            Console.WriteLine("You took 70 damage");
+            Console.ReadKey(true);
+            Console.Clear();
+
+            TakeDamage(80);
+            ShowHUD();
+            Console.WriteLine("You took 80 damage");
+            Console.ReadKey(true);
+            Console.Clear();
+
+            RegenerateShield(15);
+            ShowHUD();
+            Console.WriteLine("You healed 15 Shield");
+            Console.ReadKey(true);
+            Console.Clear();
+
+            Heal(20);
+            ShowHUD();
+            Console.WriteLine("You healed 20 health");
+            Console.ReadKey(true);
+            Console.Clear();
+
+            TakeDamage(85);
+            ShowHUD();
+            Console.WriteLine("You took 85 damage");
+            Console.ReadKey(true);
+            Console.Clear();
+
+            Revive();
+            ShowHUD();
+            Console.WriteLine("You lost a life");
+            Console.ReadKey(true);
+            Console.Clear();
+
+            IncreaseXP(25);
+            ShowHUD();
+            Console.WriteLine("You gained 25 EXP");
+            Console.ReadKey(true);
+            Console.Clear();
+
+            IncreaseXP(75);
+            ShowHUD();
+            Console.WriteLine("You gained 75 EXP");
+            Console.WriteLine("You leveled up");
+            Console.ReadKey(true);
+            Console.Clear();
         }
 
         static void UnitTestHealthSystem()
@@ -227,7 +282,7 @@ namespace GameProg_HealthSystem_ZanderG
 
             health -= damage;
 
-            if(health < 0)
+            if(health <= 0)
             {
                 health = 0;
             }
@@ -298,7 +353,36 @@ namespace GameProg_HealthSystem_ZanderG
 
         static void ShowHUD()
         {
-            Console.WriteLine($"{0,0}{1,10}{2,10}{3,10}{4,10}{5,10}{6,10}{7,10}", "Health: ", health, "Shield: ", shield, "Lives: ", lives, "Health Status: ", healthStatus);
+            if(health == 0)
+            {
+                healthStatus = "Dead";
+            }
+            else if (health <= 10)
+            {
+                healthStatus = "Imminent Danger";
+            }
+            else if (health <= 50)
+            {
+                healthStatus = "Badly Hurt";
+            }
+            else if (health <= 75)
+            {
+                healthStatus = "Hurt";
+            }
+            else if(health <= 99)
+            {
+                healthStatus = "Healthy";
+            }
+            else
+            {
+                healthStatus = "Perfect Health";
+            }
+
+
+
+
+            Console.WriteLine($"Health: {health}. Shield: {shield}. Lives: {lives}. Level: {level}. Exp: {xp}. Health Status: {healthStatus}.");
+            Console.WriteLine(" ");
         }
     }
 }
